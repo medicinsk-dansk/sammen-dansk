@@ -107,7 +107,7 @@ function partHTML(k){
  const s=L[k],saved=dayOf(me)[k],dark=k==="listening";
  const head=`<div class="kicker">${k==="listening"?"شنیداری":"خواندنی"} ${saved?'<span class="done">· تمام شد ✓</span>':""}</div>
  <div class="title">${esc(s.title)}</div><div class="src">${esc(s.source)}</div><p>${esc(s.intro)}</p>
- ${k==="listening"?`<audio controls preload="none" src="${esc(s.audio)}"></audio><p class="note">اگر پخش نشد، <a href="${esc(s.link)}" target="_blank">از اینجا گوش بده</a> و اسم قسمت رو پیدا کن.</p>`
+ ${k==="listening"?`<audio controls preload="none" src="${esc(s.audio)}"></audio><p class="note">اگر پخش نشد، <a href="${esc(s.link)}" target="_blank">از اینجا گوش بده</a> مستقیم خود قسمت است.</p>`
  :s.paragraphs.map(p=>`<p class="da">${esc(p)}</p>`).join("")}`;
  if(saved)return`<section class="card ${dark?"dark":""}">${head}
   <p><b>امتیاز تو: ${fa(partScore(saved))} از ${fa(s.questions.length)}</b> · ${fa(saved.comprehension)} درصدش رو فهمیدی · ${fa(saved.newWords.length)} لغت تازه</p>
