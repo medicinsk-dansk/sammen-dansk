@@ -1,0 +1,186 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Sammen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Newsreader:ital,opsz@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ec;color:#1d2a31;font-family:Vazirmatn,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:auto;padding:26px 18px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.logo{font-family:Newsreader,serif;font-size:34px;font-weight:600;letter-spacing:-.5px;direction:ltr}
+.logo i{color:#b45a32;font-style:italic}
+.who{font-size:13px;color:#75848b}.who button{border:0;background:none;color:#b45a32;font:inherit;cursor:pointer;padding:4px}
+.date{color:#8a795f;font-size:13px;letter-spacing:.3px}
+h1{font-size:26px;margin:6px 0 4px;font-weight:800}.sub{color:#6b7a82;font-size:14px;margin-bottom:20px;line-height:1.9}
+.card{background:#fffdf9;border:1px solid #e8e1d3;border-radius:22px;padding:22px;margin-bottom:16px}
+.dark{background:#1d2a31;color:#f3efe6;border-color:#1d2a31}.dark .sub{color:#b9c4ca}
+.kicker{font-size:12px;font-weight:800;color:#b45a32;letter-spacing:.5px}.dark .kicker{color:#d8c49a}
+.title{font-family:Newsreader,serif;direction:ltr;text-align:left;font-size:27px;line-height:1.2;margin:8px 0 4px;font-weight:600}
+.src{font-size:12.5px;color:#8b979d;margin-bottom:12px}
+p{line-height:2;font-size:15.5px;margin:10px 0}
+audio{width:100%;margin:14px 0 6px;direction:ltr}
+a{color:#176b5a}.dark a{color:#d8c49a}
+.btn{display:block;width:100%;border:0;background:#1d2a31;color:#fff;padding:14px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;margin-top:16px}
+.dark .btn{background:#d8c49a;color:#1d2a31}.btn:disabled{opacity:.45}
+.btn.ghost{background:none;border:1px solid #d8d0bf;color:#1d2a31}
+.da{direction:ltr;text-align:left;font-family:Newsreader,serif;font-size:18.5px;line-height:1.75}
+.word{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #eee6d8}
+.word:last-child{border:0}.word b{direction:ltr;display:block;text-align:left;font-family:Newsreader,serif;font-size:17px}
+.word small{color:#75848b;font-size:13px}
+.pills{display:flex;gap:6px;flex-shrink:0}.pill{border:1px solid #ddd4c2;background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}
+.pill.on{background:#176b5a;color:#fff;border-color:#176b5a}.pill.new.on{background:#b45a32;border-color:#b45a32}
+.q{margin:18px 0}.q b{display:block;margin-bottom:9px;line-height:1.9}
+.opt{display:block;width:100%;text-align:right;border:1px solid #e0d7c5;background:#fff;border-radius:14px;padding:12px 14px;margin:7px 0;font:inherit;font-size:14.5px;cursor:pointer;line-height:1.8}
+.opt.on{border-color:#176b5a;background:#e9f2ef;font-weight:700}
+.opt.right{border-color:#176b5a;background:#dcefe8}.opt.wrong{border-color:#b45a32;background:#f7e6de}
+.comp{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.person{background:#fffdf9;border:1px solid #e8e1d3;border-radius:20px;padding:16px}
+.person h3{margin:0 0 6px}.person .big{font-size:30px;font-weight:800}.person small{color:#75848b;line-height:1.8;display:block}
+.bar{height:6px;background:#eee6d8;border-radius:9px;margin-top:12px}.bar div{height:6px;border-radius:9px;background:#176b5a}.person.m .bar div{background:#b45a32}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:11px 6px;border-bottom:1px solid #eee6d8;text-align:center}td:first-child,th:first-child{text-align:right;color:#6b7a82}
+input{width:100%;padding:14px;border:1px solid #ddd4c2;border-radius:14px;font:inherit;font-size:20px;text-align:center;letter-spacing:8px;background:#fff;direction:ltr}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.name{padding:22px 10px;border-radius:20px;border:1px solid #e0d7c5;background:#fffdf9;font:inherit;font-size:19px;font-weight:800;cursor:pointer}
+.name.on{background:#1d2a31;color:#fff}
+.note{font-size:13px;color:#8b979d;line-height:1.9}.err{color:#b45a32;font-weight:700}
+select{font:inherit;border:1px solid #ddd4c2;border-radius:999px;padding:7px 12px;background:#fffdf9}
+.hidden{display:none}.done{color:#176b5a;font-weight:800;font-size:13px}
+.talk li{direction:ltr;text-align:left;font-family:Newsreader,serif;font-size:17px;line-height:1.7;margin:10px 0}
+footer{text-align:center;color:#a39a88;font-size:12px;margin-top:30px}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const PEOPLE={vahab:{name:"وهاب",bin:"95589d99d78b00c2f2cb",hash:"ec2d545bdb2168ed3d59f1bc6fcb027187c924f396081f2467de119bdcd37fc0"},
+mojgan:{name:"مژگان",bin:"fea8ff0bf264cf68e248",hash:"3125e9acb2130a769fe1b930e635a9b996271b7d4f6a9d2ab95dd26a43029642"}};
+let me=localStorage.getItem("sammen-me"),lessons=[],L=null,data={vahab:{days:{},exams:{}},mojgan:{days:{},exams:{}}},draft={},examDraft=null;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function fetchBin(p){try{const r=await fetch("https://api.npoint.io/"+PEOPLE[p].bin+"?x="+Date.now());const j=await r.json();return j&&j.days?j:{days:{},exams:{}}}catch(e){return{days:{},exams:{}}}}
+async function saveMe(){localStorage.setItem("sammen-"+me,JSON.stringify(data[me]));
+ try{await fetch("https://api.npoint.io/"+PEOPLE[me].bin,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data[me])});return true}catch(e){return false}}
+function merge(a,b){const o={days:{...(a.days||{})},exams:{...(a.exams||{})}};
+ for(const d in (b.days||{}))o.days[d]={...(o.days[d]||{}),...b.days[d]};
+ for(const d in (b.exams||{}))if(!o.exams[d])o.exams[d]=b.exams[d];return o}
+async function boot(){
+ lessons=(await (await fetch("lessons.json?x="+Date.now())).json()).lessons;
+ L=lessons[lessons.length-1];
+ if(!me||!PEOPLE[me])return login();
+ [data.vahab,data.mojgan]=await Promise.all([fetchBin("vahab"),fetchBin("mojgan")]);
+ const local=JSON.parse(localStorage.getItem("sammen-"+me)||"null");
+ if(local){const before=JSON.stringify(data[me]);data[me]=merge(data[me],local);if(JSON.stringify(data[me])!==before)saveMe()}
+ render();
+}
+function login(){let sel="vahab";
+ $("#app").innerHTML=`<div style="padding-top:8vh"><div class="logo" style="font-size:52px;text-align:center">Sam<i>men</i></div>
+ <p style="text-align:center;color:#6b7a82">دانمارکیِ وهاب و مژگان، روزی یک ساعت.<br>هر کس درس خودش رو می‌ره، آخرش با هم مقایسه می‌شین.</p>
+ <div class="names">${Object.keys(PEOPLE).map(p=>`<button class="name ${p===sel?"on":""}" data-p="${p}">${PEOPLE[p].name}</button>`).join("")}</div>
+ <input id="pin" inputmode="numeric" maxlength="4" placeholder="····" autocomplete="off">
+ <p class="note" style="text-align:center">رمز چهاررقمی خودت رو بزن. فقط همین یک بار لازم است.</p>
+ <p class="err" id="err" style="text-align:center"></p><button class="btn" id="go">وارد شو</button></div>`;
+ document.querySelectorAll(".name").forEach(b=>b.onclick=()=>{sel=b.dataset.p;document.querySelectorAll(".name").forEach(x=>x.classList.toggle("on",x===b))});
+ $("#go").onclick=async()=>{if(await sha(sel+":"+$("#pin").value.trim())===PEOPLE[sel].hash){me=sel;localStorage.setItem("sammen-me",me);boot()}else $("#err").textContent="رمز درست نیست، یک بار دیگه بزن."};
+ $("#pin").onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
+}
+const other=()=>me==="vahab"?"mojgan":"vahab";
+const dayOf=(p,d=L.date)=>(data[p].days||{})[d]||{};
+const doneBoth=p=>dayOf(p).listening&&dayOf(p).reading;
+function partScore(x){return x?x.answers.filter((a,i)=>a===x.correct[i]).length:0}
+function newWordsOf(p){const seen=new Map();
+ for(const les of lessons){const d=dayOf(p,les.date);for(const k of["listening","reading"])if(d[k])(d[k].newWords||[]).forEach(w=>{const f=les[k].words.find(x=>x[0]===w);if(f)seen.set(w,f[1])})}
+ return[...seen.entries()]}
+function render(){
+ const d=dayOf(me);
+ $("#app").innerHTML=`
+ <div class="top"><div class="logo">Sam<i>men</i></div><div class="who">${PEOPLE[me].name} <button id="out">خروج</button></div></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><div class="date">${esc(L.label)}</div>
+ ${lessons.length>1?`<select id="arch">${lessons.map((x,i)=>`<option value="${i}" ${x===L?"selected":""}>${esc(x.label)}</option>`).join("")}</select>`:""}</div>
+ <h1>درس امروز</h1><div class="sub">یک شنیداری، یک خواندنی. عجله نکن؛ مهم این است که هر روز بیایی.</div>
+ <div class="status">${["vahab","mojgan"].map(p=>{const x=dayOf(p),n=(x.listening?1:0)+(x.reading?1:0);
+   return`<div class="person ${p==="mojgan"?"m":""}"><h3>${PEOPLE[p].name}</h3><div class="big">${fa(n)}<span style="font-size:15px;color:#a39a88"> از ۲</span></div>
+   <small>${n===2?"درس امروز تمام شد":n===1?"یکی مانده":"هنوز شروع نکرده"}</small><div class="bar"><div style="width:${n*50}%"></div></div></div>`}).join("")}</div>
+ ${partHTML("listening")}${partHTML("reading")}
+ ${comparisonHTML()}${talkHTML()}${wordsHTML()}${examHTML()}
+ <footer>Sammen · هر روز صبح درس تازه اینجاست</footer>`;
+ $("#out").onclick=()=>{localStorage.removeItem("sammen-me");me=null;login()};
+ if($("#arch"))$("#arch").onchange=e=>{L=lessons[+e.target.value];draft={};render();scrollTo(0,0)};
+ bind();
+}
+function partHTML(k){
+ const s=L[k],saved=dayOf(me)[k],dark=k==="listening";
+ const head=`<div class="kicker">${k==="listening"?"شنیداری":"خواندنی"} ${saved?'<span class="done">· تمام شد ✓</span>':""}</div>
+ <div class="title">${esc(s.title)}</div><div class="src">${esc(s.source)}</div><p>${esc(s.intro)}</p>
+ ${k==="listening"?`<audio controls preload="none" src="${esc(s.audio)}"></audio><p class="note">اگر پخش نشد، <a href="${esc(s.link)}" target="_blank">از اینجا گوش بده</a> و اسم قسمت رو پیدا کن.</p>`
+ :s.paragraphs.map(p=>`<p class="da">${esc(p)}</p>`).join("")}`;
+ if(saved)return`<section class="card ${dark?"dark":""}">${head}
+  <p><b>امتیاز تو: ${fa(partScore(saved))} از ${fa(s.questions.length)}</b> · ${fa(saved.comprehension)} درصدش رو فهمیدی · ${fa(saved.newWords.length)} لغت تازه</p>
+  ${s.questions.map((q,i)=>`<div class="q"><b>${fa(i+1)}. ${esc(q.q)}</b>${q.options.map((o,j)=>`<button class="opt ${j===q.a?"right":j===saved.answers[i]?"wrong":""}" disabled>${esc(o)}</button>`).join("")}</div>`).join("")}
+  <button class="btn ghost" data-redo="${k}">دوباره انجامش بدم</button></section>`;
+ const dr=draft[k]||(draft[k]={words:{},answers:{},comp:null,open:false});
+ if(!dr.open)return`<section class="card ${dark?"dark":""}">${head}<button class="btn" data-open="${k}">${k==="listening"?"گوش دادم، بریم سر لغت‌ها":"خواندم، بریم سر لغت‌ها"}</button></section>`;
+ return`<section class="card ${dark?"dark":""}">${head}
+ <h3 style="margin-top:24px">لغت‌ها</h3><p class="note">هر کدوم رو بزن: بلد بودی یا تازه بود.</p>
+ <div style="background:#fffdf9;color:#1d2a31;border-radius:18px;padding:6px 18px">
+ ${s.words.map(w=>`<div class="word"><div><b>${esc(w[0])}</b><small>${esc(w[1])}</small></div>
+ <div class="pills"><button class="pill ${dr.words[w[0]]==="known"?"on":""}" data-w="${k}|${esc(w[0])}|known">بلدم</button>
+ <button class="pill new ${dr.words[w[0]]==="new"?"on":""}" data-w="${k}|${esc(w[0])}|new">تازه</button></div></div>`).join("")}</div>
+ <h3 style="margin-top:26px">سؤال‌ها</h3>
+ ${s.questions.map((q,i)=>`<div class="q"><b>${fa(i+1)}. ${esc(q.q)}</b>${q.options.map((o,j)=>`<button class="opt ${dr.answers[i]===j?"on":""}" data-a="${k}|${i}|${j}">${esc(o)}</button>`).join("")}</div>`).join("")}
+ <h3>چقدرش رو فهمیدی؟</h3><div class="comp">${[50,60,70,80,90,100].map(n=>`<button class="pill ${dr.comp===n?"on":""}" data-c="${k}|${n}">${fa(n)}٪</button>`).join("")}</div>
+ <p class="err" id="err-${k}"></p><button class="btn" data-save="${k}">ثبت کن</button></section>`;
+}
+function comparisonHTML(){
+ if(!(doneBoth("vahab")&&doneBoth("mojgan")))
+  return`<section class="card"><div class="kicker">مقایسهٔ امروز</div><p>${doneBoth(me)?"تو تمام کردی. وقتی "+PEOPLE[other()].name+" هم تمام کنه، جدول اینجا باز می‌شه.":"وقتی هر دوتاتون هر دو درس رو تمام کنین، جدول اینجا باز می‌شه. جواب اون یکی رو قبلش نمی‌بینی."}</p>
+  <button class="btn ghost" id="refresh">ببین اون تمام کرده یا نه</button></section>`;
+ const row=(label,f)=>`<tr><td>${label}</td><td><b>${f("vahab")}</b></td><td><b>${f("mojgan")}</b></td></tr>`;
+ const tot=p=>partScore(dayOf(p).listening)+partScore(dayOf(p).reading);
+ const v=tot("vahab"),m=tot("mojgan");
+ return`<section class="card"><div class="kicker">مقایسهٔ امروز</div>
+ <h2 style="margin:8px 0">${v===m?"مساوی شدین.":(v>m?"امروز وهاب جلوتره.":"امروز مژگان جلوتره.")}</h2>
+ <table><tr><th></th><th>وهاب</th><th>مژگان</th></tr>
+ ${row("شنیداری",p=>fa(partScore(dayOf(p).listening))+" از "+fa(L.listening.questions.length))}
+ ${row("خواندنی",p=>fa(partScore(dayOf(p).reading))+" از "+fa(L.reading.questions.length))}
+ ${row("جمع",p=>fa(tot(p)))}
+ ${row("لغت تازه",p=>fa(dayOf(p).listening.newWords.length+dayOf(p).reading.newWords.length))}
+ ${row("فهم شنیداری",p=>fa(dayOf(p).listening.comprehension)+"٪")}
+ ${row("فهم خواندنی",p=>fa(dayOf(p).reading.comprehension)+"٪")}
+ </table><p class="note">لغت تازهٔ بیشتر یعنی بدتر نیست؛ یعنی امروز چیز بیشتری یاد گرفتی.</p></section>`;
+}
+function talkHTML(){return L.talk?`<section class="card"><div class="kicker">پنج دقیقه با هم</div><p class="note">وقتی هر دو تمام کردین، این سه سؤال رو دانمارکی از هم بپرسین. غلط هم بگین اشکالی نداره.</p><ul class="talk">${L.talk.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>`:""}
+function wordsHTML(){const w=newWordsOf(me);
+ return`<section class="card"><div class="kicker">لغت‌های من</div>${w.length?w.map(x=>`<div class="word"><div><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div></div>`).join(""):'<p class="note">هنوز لغتی اینجا نیست. هر لغتی رو «تازه» بزنی، میاد اینجا.</p>'}</section>`}
+function examHTML(){
+ const w=newWordsOf(me),key=L.date.slice(0,7)+"-w"+Math.ceil(+L.date.slice(8)/7),saved=(data[me].exams||{})[key];
+ if(w.length<4)return`<section class="card"><div class="kicker">امتحان یکشنبه</div><p class="note">از لغت‌های تازهٔ خودت ساخته می‌شه. چند درس که بگذره، اینجا باز می‌شه.</p></section>`;
+ if(saved&&!examDraft)return`<section class="card"><div class="kicker">امتحان یکشنبه</div><p><b>${fa(saved.score)} از ${fa(saved.total)}</b> گرفتی.</p><button class="btn ghost" id="exam-again">دوباره</button></section>`;
+ if(!examDraft)return`<section class="card"><div class="kicker">امتحان یکشنبه</div><p>${fa(Math.min(10,w.length))} سؤال از لغت‌های تازهٔ خودت.</p><button class="btn" id="exam-start">شروع کن</button></section>`;
+ return`<section class="card"><div class="kicker">امتحان یکشنبه</div>
+ ${examDraft.qs.map((q,i)=>`<div class="q"><b class="da" style="font-size:18px">${esc(q.w)}</b>${q.opts.map((o,j)=>`<button class="opt ${examDraft.ans[i]===j?"on":""}" data-e="${i}|${j}">${esc(o)}</button>`).join("")}</div>`).join("")}
+ <p class="err" id="err-exam"></p><button class="btn" id="exam-save">ثبت کن</button></section>`;
+}
+function makeExam(){const w=[...newWordsOf(me)].sort(()=>Math.random()-.5).slice(0,10),all=newWordsOf(me);
+ examDraft={ans:{},qs:w.map(x=>{const wrong=all.filter(y=>y[1]!==x[1]).sort(()=>Math.random()-.5).slice(0,2).map(y=>y[1]);
+  const opts=[x[1],...wrong].sort(()=>Math.random()-.5);return{w:x[0],opts,a:opts.indexOf(x[1])}})}}
+function bind(){
+ document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{draft[b.dataset.open].open=true;render()});
+ document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const[k,w,v]=b.dataset.w.split("|");draft[k].words[w]=v;b.parentElement.querySelectorAll(".pill").forEach(x=>x.classList.toggle("on",x===b))});
+ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const[k,i,j]=b.dataset.a.split("|");draft[k].answers[i]=+j;b.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===b))});
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const[k,n]=b.dataset.c.split("|");draft[k].comp=+n;b.parentElement.querySelectorAll(".pill").forEach(x=>x.classList.toggle("on",x===b))});
+ document.querySelectorAll("[data-redo]").forEach(b=>b.onclick=async()=>{delete data[me].days[L.date][b.dataset.redo];draft[b.dataset.redo]={words:{},answers:{},comp:null,open:true};await saveMe();render()});
+ document.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const k=b.dataset.save,s=L[k],dr=draft[k];
+  if(Object.keys(dr.answers).length<s.questions.length||!dr.comp){$("#err-"+k).textContent="سؤال‌ها و درصد فهم رو کامل کن، بعد ثبت کن.";return}
+  b.disabled=true;b.textContent="داره ثبت می‌شه…";
+  data[me].days[L.date]={...(data[me].days[L.date]||{}),[k]:{answers:s.questions.map((q,i)=>dr.answers[i]),correct:s.questions.map(q=>q.a),
+   newWords:Object.keys(dr.words).filter(w=>dr.words[w]==="new"),comprehension:dr.comp,at:new Date().toISOString()}};
+  const ok=await saveMe();data[other()]=await fetchBin(other());delete draft[k];render();
+  if(!ok)alert("اینترنت قطع بود؛ جواب‌ها روی گوشی‌ات ماند و دفعهٔ بعد خودکار فرستاده می‌شه.");});
+ if($("#refresh"))$("#refresh").onclick=async()=>{data[other()]=await fetchBin(other());render()};
+ if($("#exam-start"))$("#exam-start").onclick=()=>{makeExam();render()};
+ if($("#exam-again"))$("#exam-again").onclick=()=>{makeExam();render()};
+ document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.e.split("|");examDraft.ans[i]=+j;b.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===b))});
+ if($("#exam-save"))$("#exam-save").onclick=async()=>{
+  if(Object.keys(examDraft.ans).length<examDraft.qs.length){$("#err-exam").textContent="همهٔ سؤال‌ها رو جواب بده.";return}
+  const key=L.date.slice(0,7)+"-w"+Math.ceil(+L.date.slice(8)/7);
+  data[me].exams[key]={score:examDraft.qs.filter((q,i)=>examDraft.ans[i]===q.a).length,total:examDraft.qs.length,at:new Date().toISOString()};
+  examDraft=null;await saveMe();render()};
+}
+boot().catch(()=>{$("#app").innerHTML='<p style="padding-top:20vh;text-align:center">درس بارگذاری نشد. اینترنت رو چک کن و صفحه رو تازه کن.</p>'});
+</script></body></html>
