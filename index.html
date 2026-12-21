@@ -44,12 +44,17 @@ input{width:100%;padding:14px;border:1px solid #ddd4c2;border-radius:14px;font:i
 select{font:inherit;border:1px solid #ddd4c2;border-radius:999px;padding:7px 12px;background:#fffdf9}
 .hidden{display:none}.done{color:#176b5a;font-weight:800;font-size:13px}
 .talk li{direction:ltr;text-align:left;font-family:Newsreader,serif;font-size:17px;line-height:1.7;margin:10px 0}
+.lessonlist{padding:16px 18px}.lessonrow{display:block;width:100%;text-align:right;background:#fff;border:1px solid #e8e1d3;border-radius:16px;padding:14px 16px;margin-top:10px;font:inherit;color:#1d2a31;cursor:pointer}
+.lessonrow.cur{border-color:#176b5a;box-shadow:inset 0 0 0 1px #176b5a}.lessonrow .ld{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:800}
+.lessonrow .lt{direction:ltr;text-align:left;font-family:Newsreader,serif;font-size:15.5px;color:#55656d;line-height:1.55;margin-top:5px}
+.badge{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#eee6d8;color:#6b7a82;white-space:nowrap}
+.badge.todo{background:#f7e6de;color:#b45a32}.badge.ok{background:#dcefe8;color:#176b5a}
 footer{text-align:center;color:#a39a88;font-size:12px;margin-top:30px}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
 const PEOPLE={vahab:{name:"وهاب",bin:"95589d99d78b00c2f2cb",hash:"ec2d545bdb2168ed3d59f1bc6fcb027187c924f396081f2467de119bdcd37fc0"},
 mojgan:{name:"مژگان",bin:"fea8ff0bf264cf68e248",hash:"3125e9acb2130a769fe1b930e635a9b996271b7d4f6a9d2ab95dd26a43029642"}};
-let me=localStorage.getItem("sammen-me"),lessons=[],L=null,data={vahab:{days:{},exams:{}},mojgan:{days:{},exams:{}}},draft={},examDraft=null;
+let me=localStorage.getItem("sammen-me"),lessons=[],L=null,data={vahab:{days:{},exams:{}},mojgan:{days:{},exams:{}}},draft={},drafts={},examDraft=null;
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
@@ -86,21 +91,32 @@ function partScore(x){return x?x.answers.filter((a,i)=>a===x.correct[i]).length:
 function newWordsOf(p){const seen=new Map();
  for(const les of lessons){const d=dayOf(p,les.date);for(const k of["listening","reading"])if(d[k])(d[k].newWords||[]).forEach(w=>{const f=les[k].words.find(x=>x[0]===w);if(f)seen.set(w,f[1])})}
  return[...seen.entries()]}
+const todayStr=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Copenhagen",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+function lessonsHTML(){
+ const t=todayStr();
+ return`<section class="card lessonlist"><div class="kicker">درس‌ها</div>
+ <p class="note" style="margin:4px 0 2px">درس‌های قبلی پاک نمی‌شن. هر کدوم رو هر وقت خواستی باز کن و انجام بده.</p>
+ ${[...lessons].reverse().map(x=>{const d=dayOf(me,x.date),n=(d.listening?1:0)+(d.reading?1:0);
+  const b=n===2?'<span class="badge ok">تمام شده ✓</span>':n===1?'<span class="badge todo">ناتمام · ۱ از ۲</span>':'<span class="badge todo">هنوز نخوانده‌ای</span>';
+  return`<button class="lessonrow ${x===L?"cur":""}" data-lesson="${lessons.indexOf(x)}"><span class="ld"><span>${esc(x.label)}${x.date===t?" · امروز":""}</span>${b}</span>
+  <span class="lt">${esc(x.listening.title)}<br>${esc(x.reading.title)}</span></button>`}).join("")}</section>`;
+}
 function render(){
+ draft=drafts[L.date]||(drafts[L.date]={});
  const d=dayOf(me);
  $("#app").innerHTML=`
  <div class="top"><div class="logo">Sam<i>men</i></div><div class="who">${PEOPLE[me].name} <button id="out">خروج</button></div></div>
- <div style="display:flex;justify-content:space-between;align-items:center"><div class="date">${esc(L.label)}</div>
- ${lessons.length>1?`<select id="arch">${lessons.map((x,i)=>`<option value="${i}" ${x===L?"selected":""}>${esc(x.label)}</option>`).join("")}</select>`:""}</div>
- <h1>درس امروز</h1><div class="sub">یک شنیداری، یک خواندنی. عجله نکن؛ مهم این است که هر روز بیایی.</div>
+ ${lessonsHTML()}
+ <div class="date">${esc(L.label)}</div>
+ <h1>${L.date===todayStr()?"درس امروز":"درس "+esc(L.label)}</h1><div class="sub">یک شنیداری، یک خواندنی. عجله نکن؛ مهم این است که هر روز بیایی.</div>
  <div class="status">${["vahab","mojgan"].map(p=>{const x=dayOf(p),n=(x.listening?1:0)+(x.reading?1:0);
    return`<div class="person ${p==="mojgan"?"m":""}"><h3>${PEOPLE[p].name}</h3><div class="big">${fa(n)}<span style="font-size:15px;color:#a39a88"> از ۲</span></div>
-   <small>${n===2?"درس امروز تمام شد":n===1?"یکی مانده":"هنوز شروع نکرده"}</small><div class="bar"><div style="width:${n*50}%"></div></div></div>`}).join("")}</div>
+   <small>${n===2?"تمام شد":n===1?"یکی مانده":"هنوز شروع نکرده"}</small><div class="bar"><div style="width:${n*50}%"></div></div></div>`}).join("")}</div>
  ${partHTML("listening")}${partHTML("reading")}
  ${comparisonHTML()}${talkHTML()}${wordsHTML()}${examHTML()}
  <footer>Sammen · هر روز صبح درس تازه اینجاست</footer>`;
  $("#out").onclick=()=>{localStorage.removeItem("sammen-me");me=null;login()};
- if($("#arch"))$("#arch").onchange=e=>{L=lessons[+e.target.value];draft={};render();scrollTo(0,0)};
+ document.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>{L=lessons[+b.dataset.lesson];examDraft=null;render();scrollTo(0,0)});
  bind();
 }
 function partHTML(k){
@@ -128,13 +144,13 @@ function partHTML(k){
 }
 function comparisonHTML(){
  if(!(doneBoth("vahab")&&doneBoth("mojgan")))
-  return`<section class="card"><div class="kicker">مقایسهٔ امروز</div><p>${doneBoth(me)?"تو تمام کردی. وقتی "+PEOPLE[other()].name+" هم تمام کنه، جدول اینجا باز می‌شه.":"وقتی هر دوتاتون هر دو درس رو تمام کنین، جدول اینجا باز می‌شه. جواب اون یکی رو قبلش نمی‌بینی."}</p>
+  return`<section class="card"><div class="kicker">مقایسهٔ این درس</div><p>${doneBoth(me)?"تو تمام کردی. وقتی "+PEOPLE[other()].name+" هم تمام کنه، جدول اینجا باز می‌شه.":"وقتی هر دوتاتون هر دو درس رو تمام کنین، جدول اینجا باز می‌شه. جواب اون یکی رو قبلش نمی‌بینی."}</p>
   <button class="btn ghost" id="refresh">ببین اون تمام کرده یا نه</button></section>`;
  const row=(label,f)=>`<tr><td>${label}</td><td><b>${f("vahab")}</b></td><td><b>${f("mojgan")}</b></td></tr>`;
  const tot=p=>partScore(dayOf(p).listening)+partScore(dayOf(p).reading);
  const v=tot("vahab"),m=tot("mojgan");
- return`<section class="card"><div class="kicker">مقایسهٔ امروز</div>
- <h2 style="margin:8px 0">${v===m?"مساوی شدین.":(v>m?"امروز وهاب جلوتره.":"امروز مژگان جلوتره.")}</h2>
+ return`<section class="card"><div class="kicker">مقایسهٔ این درس</div>
+ <h2 style="margin:8px 0">${v===m?"مساوی شدین.":(v>m?"این درس وهاب جلوتره.":"این درس مژگان جلوتره.")}</h2>
  <table><tr><th></th><th>وهاب</th><th>مژگان</th></tr>
  ${row("شنیداری",p=>fa(partScore(dayOf(p).listening))+" از "+fa(L.listening.questions.length))}
  ${row("خواندنی",p=>fa(partScore(dayOf(p).reading))+" از "+fa(L.reading.questions.length))}
@@ -142,7 +158,7 @@ function comparisonHTML(){
  ${row("لغت تازه",p=>fa(dayOf(p).listening.newWords.length+dayOf(p).reading.newWords.length))}
  ${row("فهم شنیداری",p=>fa(dayOf(p).listening.comprehension)+"٪")}
  ${row("فهم خواندنی",p=>fa(dayOf(p).reading.comprehension)+"٪")}
- </table><p class="note">لغت تازهٔ بیشتر یعنی بدتر نیست؛ یعنی امروز چیز بیشتری یاد گرفتی.</p></section>`;
+ </table><p class="note">لغت تازهٔ بیشتر یعنی بدتر نیست؛ یعنی این درس چیز بیشتری یاد گرفتی.</p></section>`;
 }
 function talkHTML(){return L.talk?`<section class="card"><div class="kicker">پنج دقیقه با هم</div><p class="note">وقتی هر دو تمام کردین، این سه سؤال رو دانمارکی از هم بپرسین. غلط هم بگین اشکالی نداره.</p><ul class="talk">${L.talk.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>`:""}
 function wordsHTML(){const w=newWordsOf(me);
